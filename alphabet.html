@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Buy Autos — Premium Japanese Imports</title>
+<meta name="description" content="Premium Japanese used cars — Toyota, Honda, BMW, Nissan and more. Best prices, verified stock.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#F5C518;--gold-light:#FFD740;--gold-dark:#C9A000;
+    --black:#0A0A0A;--black2:#111;--black3:#1A1A1A;--black4:#222;
+    --gray1:#2A2A2A;--gray2:#333;--gray3:#444;--gray4:#666;--gray5:#999;--gray6:#BBB;
+    --white:#FFF;--off-white:#F5F5F0;
+    --radius:8px;--radius-lg:14px;--radius-xl:20px;
+    --shadow:0 4px 24px rgba(0,0,0,0.5);
+    --transition:all .25s cubic-bezier(.4,0,.2,1);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{cursor:pointer;font-family:inherit}
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:var(--black2)}
+  ::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px}
+
+  /* ── NAVBAR ── */
+  #navbar{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(245,197,24,0.12);
+    transition:var(--transition);
+  }
+  .nav-inner{
+    max-width:1300px;margin:0 auto;padding:0 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;height:68px;
+  }
+  .nav-logo{
+    font-size:1.4rem;font-weight:800;letter-spacing:1px;
+    color:var(--gold);display:flex;align-items:center;gap:10px;
+  }
+  .logo-icon{width:36px;height:36px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .logo-icon svg{width:22px;height:22px;fill:var(--black)}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{
+    font-size:.9rem;font-weight:500;letter-spacing:.5px;
+    color:var(--gray6);transition:var(--transition);position:relative;padding:4px 0;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a::after{
+    content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;
+    background:var(--gold);transition:width .3s ease;
+  }
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .nav-cta{
+    background:var(--gold);color:var(--black);padding:.5rem 1.2rem;
+    border-radius:var(--radius);font-weight:700;font-size:.85rem;
+    border:none;transition:var(--transition);letter-spacing:.5px;
+  }
+  .nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
+  .ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px}
+  .ham span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:var(--transition)}
+  @media(max-width:768px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--black2);flex-direction:column;padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--gray1)}
+    .nav-links.open{display:flex}
+    .ham{display:flex}
+    .nav-cta-wrap{display:none}
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page{display:none;padding-top:68px}
+  .page.active{display:block}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:calc(100vh - 68px);
+    background:linear-gradient(135deg,var(--black) 0%,#0d0d0d 40%,#111 100%);
+    display:flex;align-items:center;position:relative;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(245,197,24,0.07) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid-lines{
+    position:absolute;inset:0;opacity:.04;
+    background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);
+    background-size:60px 60px;pointer-events:none;
+  }
+  .hero-content{max-width:1300px;margin:0 auto;padding:4rem 1.5rem;position:relative;z-index:1;width:100%}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.3);
+    color:var(--gold);padding:.4rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;
+    letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;
+  }
+  .hero-tag::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .hero h1{
+    font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:1.05;
+    letter-spacing:-1px;margin-bottom:1.5rem;max-width:700px;
+  }
+  .hero h1 span{color:var(--gold)}
+  .hero-sub{font-size:1.15rem;color:var(--gray5);max-width:520px;line-height:1.7;margin-bottom:2.5rem}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{
+    background:var(--gold);color:var(--black);padding:.8rem 2rem;
+    border-radius:var(--radius);font-weight:800;font-size:.95rem;
+    border:none;transition:var(--transition);letter-spacing:.5px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,197,24,0.35)}
+  .btn-outline{
+    background:transparent;color:var(--white);padding:.8rem 2rem;
+    border-radius:var(--radius);font-weight:700;font-size:.95rem;
+    border:1px solid rgba(255,255,255,0.25);transition:var(--transition);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .hero-stats{
+    display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:4rem;
+    padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat{display:flex;flex-direction:column;gap:4px}
+  .hero-stat strong{font-size:1.8rem;font-weight:900;color:var(--gold)}
+  .hero-stat span{font-size:.8rem;color:var(--gray5);text-transform:uppercase;letter-spacing:.8px}
+
+  /* ── SECTIONS ── */
+  .section{padding:5rem 1.5rem}
+  .section-inner{max-width:1300px;margin:0 auto}
+  .section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+  .section-label{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:600;margin-bottom:.5rem}
+  .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.2}
+  .section-title span{color:var(--gold)}
+  .view-all{
+    background:transparent;border:1px solid rgba(245,197,24,0.35);color:var(--gold);
+    padding:.5rem 1.2rem;border-radius:var(--radius);font-size:.82rem;font-weight:600;
+    transition:var(--transition);white-space:nowrap;
+  }
+  .view-all:hover{background:rgba(245,197,24,0.1);border-color:var(--gold)}
+
+  /* ── CAR CARDS ── */
+  .cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+  .car-card{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);
+    overflow:hidden;transition:var(--transition);cursor:pointer;position:relative;
+  }
+  .car-card:hover{transform:translateY(-6px);border-color:rgba(245,197,24,0.4);box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+  .car-card-img{
+    height:200px;overflow:hidden;background:var(--black4);position:relative;
+  }
+  .car-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;loading:lazy}
+  .car-card:hover .car-card-img img{transform:scale(1.06)}
+  .car-badge{
+    position:absolute;top:12px;left:12px;
+    background:var(--gold);color:var(--black);padding:3px 10px;
+    border-radius:50px;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  }
+  .car-badge.hot{background:#FF4444;color:#fff}
+  .car-badge.new{background:#4CAF50;color:#fff}
+  .car-fav{
+    position:absolute;top:12px;right:12px;
+    background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1rem;transition:var(--transition);backdrop-filter:blur(4px);
+  }
+  .car-fav:hover,.car-fav.active{background:rgba(244,67,54,0.3);border-color:#F44336}
+  .car-card-body{padding:1.2rem}
+  .car-brand{font-size:.75rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+  .car-name{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+  .car-price{font-size:1.4rem;font-weight:900;color:var(--gold);margin-bottom:.8rem}
+  .car-price small{font-size:.7rem;font-weight:400;color:var(--gray5);display:block}
+  .car-specs{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+  .spec-pill{
+    display:flex;align-items:center;gap:5px;
+    background:var(--gray1);padding:4px 10px;border-radius:50px;
+    font-size:.72rem;color:var(--gray5);
+  }
+  .spec-pill svg{width:12px;height:12px;fill:var(--gray4)}
+  .car-card-footer{
+    display:flex;gap:.6rem;padding:0 1.2rem 1.2rem;
+  }
+  .btn-card-primary{
+    flex:1;background:var(--gold);color:var(--black);padding:.55rem;
+    border-radius:var(--radius);font-weight:700;font-size:.82rem;
+    border:none;transition:var(--transition);
+  }
+  .btn-card-primary:hover{background:var(--gold-light)}
+  .btn-card-outline{
+    flex:1;background:transparent;color:var(--gray5);padding:.55rem;
+    border-radius:var(--radius);font-weight:600;font-size:.82rem;
+    border:1px solid var(--gray1);transition:var(--transition);
+  }
+  .btn-card-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ── BODY TYPE SECTION ── */
+  .body-types-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem}
+  .body-type-card{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);
+    padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:var(--transition);
+  }
+  .body-type-card:hover{border-color:var(--gold);background:rgba(245,197,24,0.05);transform:translateY(-3px)}
+  .body-type-icon{font-size:2rem;margin-bottom:.6rem}
+  .body-type-name{font-size:.9rem;font-weight:600;color:var(--gray6)}
+  .body-type-count{font-size:.75rem;color:var(--gray4);margin-top:3px}
+
+  /* ── BRANDS SECTION ── */
+  .brands-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem}
+  .brand-card{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);
+    padding:1.2rem;text-align:center;cursor:pointer;transition:var(--transition);
+  }
+  .brand-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px rgba(245,197,24,0.1)}
+  .brand-logo{width:60px;height:60px;margin:0 auto .6rem;border-radius:50%;background:var(--gray1);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:var(--gold)}
+  .brand-name{font-size:.85rem;font-weight:600;color:var(--gray6)}
+  .brand-count{font-size:.72rem;color:var(--gray4)}
+
+  /* ── BEST BUYS BANNER ── */
+  .best-buy-banner{
+    background:linear-gradient(135deg,var(--black3) 0%,rgba(245,197,24,0.08) 100%);
+    border:1px solid rgba(245,197,24,0.2);border-radius:var(--radius-xl);
+    padding:3rem 2.5rem;display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:2rem;margin-bottom:2.5rem;
+  }
+  .best-buy-badge{
+    background:var(--gold);color:var(--black);padding:4px 14px;border-radius:50px;
+    font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;display:inline-block;
+  }
+  .best-buy-banner h2{font-size:1.8rem;font-weight:800;line-height:1.3;max-width:400px}
+  .best-buy-banner h2 span{color:var(--gold)}
+  .best-buy-banner p{color:var(--gray5);margin-top:.5rem}
+
+  /* ── STOCK PAGE ── */
+  .stock-header{
+    background:linear-gradient(to bottom,var(--black2),var(--black));
+    padding:3rem 1.5rem 2rem;border-bottom:1px solid var(--gray1);
+  }
+  .stock-header-inner{max-width:1300px;margin:0 auto}
+  .stock-header h1{font-size:2.2rem;font-weight:900;margin-bottom:.5rem}
+  .stock-header p{color:var(--gray5)}
+  .stock-layout{max-width:1300px;margin:2rem auto;padding:0 1.5rem;display:grid;grid-template-columns:280px 1fr;gap:2rem}
+  @media(max-width:900px){.stock-layout{grid-template-columns:1fr}.sidebar{display:none}.sidebar.open{display:block;position:fixed;inset:0;z-index:999;overflow-y:auto;background:var(--black2);padding:1.5rem}}
+
+  /* ── SIDEBAR FILTERS ── */
+  .sidebar{background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:1.5rem;height:fit-content;position:sticky;top:88px}
+  .sidebar h3{font-size:1rem;font-weight:700;margin-bottom:1.5rem;color:var(--gold)}
+  .filter-group{margin-bottom:1.8rem}
+  .filter-group label{font-size:.8rem;font-weight:600;color:var(--gray5);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:.8rem}
+  .filter-select{
+    width:100%;background:var(--black4);border:1px solid var(--gray1);color:var(--white);
+    padding:.55rem .8rem;border-radius:var(--radius);font-size:.88rem;
+    appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+    cursor:pointer;transition:var(--transition);
+  }
+  .filter-select:focus{outline:none;border-color:var(--gold)}
+  .price-range{width:100%;margin:.5rem 0}
+  .price-range input[type=range]{
+    width:100%;accent-color:var(--gold);background:transparent;height:4px;cursor:pointer;
+  }
+  .price-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray5);margin-top:.3rem}
+  .filter-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .filter-tag{
+    background:var(--gray1);border:1px solid var(--gray2);color:var(--gray5);
+    padding:4px 12px;border-radius:50px;font-size:.78rem;cursor:pointer;transition:var(--transition);
+  }
+  .filter-tag:hover,.filter-tag.active{background:rgba(245,197,24,0.12);border-color:var(--gold);color:var(--gold)}
+  .clear-filters{
+    width:100%;background:transparent;border:1px solid var(--gray2);color:var(--gray5);
+    padding:.55rem;border-radius:var(--radius);font-size:.82rem;font-weight:600;
+    cursor:pointer;transition:var(--transition);
+  }
+  .clear-filters:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ── SEARCH BAR ── */
+  .search-bar-wrap{position:relative;max-width:500px}
+  .search-bar{
+    width:100%;background:var(--black3);border:1px solid var(--gray1);color:var(--white);
+    padding:.7rem 1rem .7rem 2.8rem;border-radius:50px;font-size:.9rem;transition:var(--transition);
+  }
+  .search-bar:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,24,0.1)}
+  .search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--gray4);pointer-events:none}
+  .stock-toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;
+  }
+  .results-count{font-size:.88rem;color:var(--gray5)}
+  .results-count strong{color:var(--white)}
+  .filter-toggle{
+    display:none;background:var(--gray1);border:1px solid var(--gray2);color:var(--white);
+    padding:.5rem 1rem;border-radius:var(--radius);font-size:.85rem;font-weight:600;cursor:pointer;
+  }
+  @media(max-width:900px){.filter-toggle{display:flex;align-items:center;gap:6px}}
+
+  /* ── CAR DETAIL ── */
+  .detail-layout{max-width:1300px;margin:2rem auto;padding:0 1.5rem;display:grid;grid-template-columns:1fr 380px;gap:2rem}
+  @media(max-width:1000px){.detail-layout{grid-template-columns:1fr}}
+  .gallery-main{height:420px;background:var(--black3);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:.8rem}
+  .gallery-main img{width:100%;height:100%;object-fit:cover}
+  .gallery-thumbs{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.3rem}
+  .gallery-thumb{
+    width:90px;height:65px;border-radius:var(--radius);overflow:hidden;cursor:pointer;
+    border:2px solid transparent;transition:var(--transition);flex-shrink:0;
+  }
+  .gallery-thumb.active,.gallery-thumb:hover{border-color:var(--gold)}
+  .gallery-thumb img{width:100%;height:100%;object-fit:cover}
+  .detail-card{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:1.8rem;height:fit-content;position:sticky;top:88px;
+  }
+  .detail-price{font-size:2rem;font-weight:900;color:var(--gold);margin-bottom:.3rem}
+  .detail-price small{font-size:.75rem;font-weight:400;color:var(--gray5);display:block}
+  .detail-name{font-size:1.4rem;font-weight:800;margin-bottom:.3rem}
+  .detail-brand{font-size:.82rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  .detail-specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.5rem 0}
+  .detail-spec{background:var(--black4);border-radius:var(--radius);padding:.8rem;text-align:center}
+  .detail-spec-val{font-size:.95rem;font-weight:700;margin-bottom:3px}
+  .detail-spec-key{font-size:.72rem;color:var(--gray5);text-transform:uppercase;letter-spacing:.5px}
+  .btn-whatsapp{
+    width:100%;background:#25D366;color:#fff;padding:.8rem;border-radius:var(--radius);
+    font-weight:700;font-size:.95rem;border:none;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:var(--transition);margin-bottom:.7rem;
+  }
+  .btn-whatsapp:hover{background:#1ebe5d;transform:translateY(-1px)}
+  .btn-inquiry{
+    width:100%;background:transparent;color:var(--gold);padding:.8rem;border-radius:var(--radius);
+    font-weight:700;font-size:.95rem;border:1px solid rgba(245,197,24,0.4);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:var(--transition);
+  }
+  .btn-inquiry:hover{background:rgba(245,197,24,0.08)}
+  .specs-table{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:1.5rem}
+  .specs-table td{padding:.7rem 0;border-bottom:1px solid var(--gray1);vertical-align:top}
+  .specs-table td:first-child{color:var(--gray5);width:45%}
+  .specs-table td:last-child{font-weight:600;text-align:right}
+
+  /* ── ADMIN PANEL ── */
+  #admin-page{background:var(--black2)}
+  .admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+  .login-card{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-xl);
+    padding:3rem;width:100%;max-width:420px;text-align:center;
+  }
+  .login-card h2{font-size:1.6rem;font-weight:800;margin-bottom:.5rem}
+  .login-card p{color:var(--gray5);font-size:.9rem;margin-bottom:2rem}
+  .form-group{margin-bottom:1.2rem;text-align:left}
+  .form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--gray5);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.5rem}
+  .form-input{
+    width:100%;background:var(--black4);border:1px solid var(--gray1);color:var(--white);
+    padding:.7rem 1rem;border-radius:var(--radius);font-size:.9rem;transition:var(--transition);font-family:inherit;
+  }
+  .form-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,24,0.1)}
+  .admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 68px)}
+  @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-nav{display:none}}
+  .admin-nav{
+    background:var(--black3);border-right:1px solid var(--gray1);padding:1.5rem 0;
+    position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;
+  }
+  .admin-nav-item{
+    display:flex;align-items:center;gap:10px;padding:.75rem 1.5rem;
+    font-size:.88rem;font-weight:600;color:var(--gray5);cursor:pointer;transition:var(--transition);
+    border-left:3px solid transparent;
+  }
+  .admin-nav-item:hover{color:var(--white);background:rgba(255,255,255,0.04)}
+  .admin-nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(245,197,24,0.06)}
+  .admin-content{padding:2rem}
+  .admin-section{display:none}
+  .admin-section.active{display:block}
+  .admin-section h2{font-size:1.4rem;font-weight:800;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+  .admin-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+  .admin-stat{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:1.5rem;
+  }
+  .admin-stat h3{font-size:2rem;font-weight:900;color:var(--gold)}
+  .admin-stat p{font-size:.82rem;color:var(--gray5);margin-top:4px}
+  .admin-table-wrap{background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);overflow:hidden}
+  .admin-table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .admin-table th{background:var(--black4);padding:.8rem 1rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.8px;color:var(--gray5);border-bottom:1px solid var(--gray1)}
+  .admin-table td{padding:.9rem 1rem;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle}
+  .admin-table tr:last-child td{border:none}
+  .admin-table tr:hover td{background:rgba(255,255,255,0.02)}
+  .admin-table img{width:60px;height:44px;object-fit:cover;border-radius:6px;background:var(--gray1)}
+  .badge{padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .badge-active{background:rgba(76,175,80,0.15);color:#4CAF50}
+  .badge-sold{background:rgba(244,67,54,0.15);color:#F44336}
+  .admin-btn{
+    padding:5px 12px;border-radius:var(--radius);font-size:.78rem;font-weight:600;
+    border:none;cursor:pointer;transition:var(--transition);
+  }
+  .admin-btn-edit{background:rgba(245,197,24,0.15);color:var(--gold)}
+  .admin-btn-edit:hover{background:rgba(245,197,24,0.25)}
+  .admin-btn-del{background:rgba(244,67,54,0.15);color:#F44336}
+  .admin-btn-del:hover{background:rgba(244,67,54,0.25)}
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:2000;
+    align-items:center;justify-content:center;padding:1rem;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-xl);
+    width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding:2rem;
+  }
+  .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+  .modal-header h3{font-size:1.2rem;font-weight:700}
+  .modal-close{background:var(--gray1);border:none;color:var(--gray5);width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+  .modal-close:hover{background:var(--gray2);color:var(--white)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+  .form-textarea{resize:vertical;min-height:80px}
+  .submit-btn{
+    width:100%;background:var(--gold);color:var(--black);padding:.75rem;border-radius:var(--radius);
+    font-weight:800;font-size:.95rem;border:none;cursor:pointer;margin-top:.5rem;
+    transition:var(--transition);
+  }
+  .submit-btn:hover{background:var(--gold-light)}
+  .img-preview-grid{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+  .img-preview{position:relative;width:80px;height:60px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray1)}
+  .img-preview img{width:100%;height:100%;object-fit:cover}
+  .img-preview-remove{position:absolute;top:2px;right:2px;background:rgba(0,0,0,0.7);border:none;color:#fff;width:16px;height:16px;border-radius:50%;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+  /* ── TOAST ── */
+  #toast{
+    position:fixed;bottom:2rem;right:2rem;z-index:9999;
+    background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);
+    padding:.9rem 1.4rem;font-size:.88rem;font-weight:600;
+    display:none;align-items:center;gap:10px;
+    box-shadow:var(--shadow);min-width:220px;
+  }
+  #toast.show{display:flex;animation:slideIn .3s ease}
+  @keyframes slideIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+  #toast.success{border-color:rgba(76,175,80,0.4);color:#4CAF50}
+  #toast.error{border-color:rgba(244,67,54,0.4);color:#F44336}
+
+  /* ── FOOTER ── */
+  footer{background:var(--black2);border-top:1px solid var(--gray1);padding:4rem 1.5rem 2rem}
+  .footer-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem}
+  @media(max-width:768px){.footer-inner{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+  .footer-brand-logo{font-size:1.3rem;font-weight:900;color:var(--gold);margin-bottom:.8rem}
+  .footer-brand p{color:var(--gray5);font-size:.88rem;line-height:1.7;max-width:280px}
+  .footer-col h4{font-size:.82rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.8px;margin-bottom:1rem}
+  .footer-col a{display:block;color:var(--gray5);font-size:.85rem;margin-bottom:.5rem;transition:var(--transition)}
+  .footer-col a:hover{color:var(--gold)}
+  .footer-bottom{max-width:1300px;margin:2rem auto 0;padding-top:2rem;border-top:1px solid var(--gray1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{color:var(--gray4);font-size:.8rem}
+
+  /* ── EMPTY STATE ── */
+  .empty-state{text-align:center;padding:5rem 2rem}
+  .empty-state h3{font-size:1.2rem;font-weight:700;margin-bottom:.5rem;color:var(--gray6)}
+  .empty-state p{color:var(--gray4);font-size:.9rem}
+
+  /* ── CONTACT MODAL ── */
+  .contact-modal .form-grid{grid-template-columns:1fr}
+
+  /* ── BANNER EDITOR ── */
+  .banner-preview{background:var(--black4);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem}
+  .banner-preview h4{font-size:.8rem;color:var(--gray5);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.8rem}
+  .color-picker-row{display:flex;align-items:center;gap:1rem}
+  .color-input{width:48px;height:36px;padding:2px;border:1px solid var(--gray1);border-radius:var(--radius);background:var(--black4);cursor:pointer}
+
+  /* misc */
+  .gold-divider{width:60px;height:3px;background:var(--gold);border-radius:3px;margin:1rem 0 1.5rem}
+  .breadcrumb{font-size:.82rem;color:var(--gray5);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+  .breadcrumb span{color:var(--gray3)}
+  .breadcrumb a{color:var(--gray5);transition:var(--transition)}
+  .breadcrumb a:hover{color:var(--gold)}
+  .no-results{text-align:center;padding:3rem;color:var(--gray5)}
+  .pagination{display:flex;justify-content:center;gap:.5rem;margin-top:2.5rem;flex-wrap:wrap}
+  .page-btn{
+    background:var(--black3);border:1px solid var(--gray1);color:var(--gray5);
+    width:38px;height:38px;border-radius:var(--radius);font-size:.85rem;font-weight:600;
+    cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;
+  }
+  .page-btn.active,.page-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+  .fav-count{
+    position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--black);
+    width:16px;height:16px;border-radius:50%;font-size:.6rem;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .inquiry-banner{
+    background:linear-gradient(135deg,rgba(245,197,24,0.08),rgba(245,197,24,0.04));
+    border:1px solid rgba(245,197,24,0.2);border-radius:var(--radius-lg);
+    padding:1.5rem;margin-top:1.5rem;text-align:center;
+  }
+  .inquiry-banner h4{font-size:1rem;font-weight:700;margin-bottom:.4rem}
+  .inquiry-banner p{font-size:.85rem;color:var(--gray5);margin-bottom:1rem}
+  .phone-number{
+    font-size:1.2rem;font-weight:900;color:var(--gold);display:block;margin:.5rem 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="navigate('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-5h14v5zm-2.5-3.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm-9 0c-.83 0-1.5.67-1.5 1.5S6.67 16 7.5 16s1.5-.67 1.5-1.5S8.33 13.5 7.5 13.5z"/></svg>
+      </div>
+      Best Buy Autos
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="navigate('home');return false" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="navigate('stock');return false" id="nav-stock">Stock</a>
+      <a href="#" onclick="navigate('home');scrollToSection('brands-section');return false">Brands</a>
+      <a href="#" onclick="navigate('home');scrollToSection('body-types-section');return false">Body Types</a>
+      <a href="#" onclick="navigate('admin');return false" id="nav-admin">Admin</a>
+    </div>
+    <div class="nav-cta-wrap" style="display:flex;align-items:center;gap:1rem">
+      <button class="nav-cta" onclick="openWhatsApp()">📞 WhatsApp Us</button>
+    </div>
+    <button class="ham" id="hamBtn" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div id="home-page" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-content">
+      <div class="hero-tag" id="hero-tag">🏆 Pakistan's #1 Japanese Import Specialist</div>
+      <h1 id="hero-title">Find Your <span>Perfect</span><br>Japanese Car</h1>
+      <p class="hero-sub" id="hero-sub">Premium quality used cars imported directly from Japan. Fully inspected, best prices, and shipped to your door.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="navigate('stock')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          Browse Stock
+        </button>
+        <button class="btn-outline" onclick="openWhatsApp()">
+          💬 WhatsApp Inquiry
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="stat-cars">500+</strong><span>Cars in Stock</span></div>
+        <div class="hero-stat"><strong>15+</strong><span>Years Experience</span></div>
+        <div class="hero-stat"><strong>98%</strong><span>Happy Clients</span></div>
+        <div class="hero-stat"><strong>50+</strong><span>Brands Available</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CARS -->
+  <section class="section" style="background:var(--black)">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Top Picks</div>
+          <div class="section-title">Featured <span>Vehicles</span></div>
+        </div>
+        <button class="view-all" onclick="navigate('stock')">View All Stock →</button>
+      </div>
+      <div class="cars-grid" id="featured-cars"></div>
+    </div>
+  </section>
+
+  <!-- BODY TYPES -->
+  <section class="section" style="background:var(--black2)" id="body-types-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Browse By</div>
+          <div class="section-title">Body <span>Types</span></div>
+        </div>
+      </div>
+      <div class="body-types-grid" id="body-types-grid"></div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="section" style="background:var(--black)" id="brands-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Top Manufacturers</div>
+          <div class="section-title">Popular <span>Brands</span></div>
+        </div>
+      </div>
+      <div class="brands-grid" id="brands-grid"></div>
+    </div>
+  </section>
+
+  <!-- BEST BUYS -->
+  <section class="section" style="background:var(--black2)">
+    <div class="section-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-label">🔥 Hot Deals</div>
+          <div class="section-title">Best Buy <span>Autos</span></div>
+        </div>
+        <button class="view-all" onclick="navigate('stock')">See All Deals →</button>
+      </div>
+      <div class="best-buy-banner" id="best-buy-banner">
+        <div>
+          <span class="best-buy-badge" id="bb-badge">🔥 Limited Offer</span>
+          <h2 id="bb-title">Unbeatable Prices on <span>Top Models</span></h2>
+          <p id="bb-text">Fresh stock just arrived. Don't miss out on these incredible deals!</p>
+        </div>
+        <button class="btn-primary" onclick="navigate('stock')">Shop Deals →</button>
+      </div>
+      <div class="cars-grid" id="best-buy-cars"></div>
+    </div>
+  </section>
+
+</div><!-- end home page -->
+
+<!-- ══════════ STOCK PAGE ══════════ -->
+<div id="stock-page" class="page">
+  <div class="stock-header">
+    <div class="stock-header-inner">
+      <h1>🚗 Car Stock</h1>
+      <p>Browse our full inventory of premium Japanese imports</p>
+    </div>
+  </div>
+  <div class="stock-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <h3>🔍 Filter Cars</h3>
+      <div class="filter-group">
+        <label>Brand</label>
+        <select class="filter-select" id="filter-brand" onchange="applyFilters()">
+          <option value="">All Brands</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Body Type</label>
+        <select class="filter-select" id="filter-body" onchange="applyFilters()">
+          <option value="">All Types</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Year</label>
+        <select class="filter-select" id="filter-year" onchange="applyFilters()">
+          <option value="">All Years</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Max Price: <span id="price-display">$50,000</span></label>
+        <div class="price-range">
+          <input type="range" min="0" max="100000" value="100000" step="1000" id="filter-price" oninput="updatePriceDisplay(this.value);applyFilters()">
+        </div>
+        <div class="price-labels"><span>$0</span><span>$100k+</span></div>
+      </div>
+      <div class="filter-group">
+        <label>Fuel Type</label>
+        <div class="filter-tags" id="filter-fuel-tags">
+          <span class="filter-tag" onclick="toggleFuelFilter('Petrol',this)">Petrol</span>
+          <span class="filter-tag" onclick="toggleFuelFilter('Hybrid',this)">Hybrid</span>
+          <span class="filter-tag" onclick="toggleFuelFilter('Diesel',this)">Diesel</span>
+          <span class="filter-tag" onclick="toggleFuelFilter('Electric',this)">Electric</span>
+        </div>
+      </div>
+      <button class="clear-filters" onclick="clearFilters()">✕ Clear All Filters</button>
+    </aside>
+    <!-- Stock Content -->
+    <div>
+      <div class="stock-toolbar">
+        <div class="search-bar-wrap" style="flex:1">
+          <span class="search-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </span>
+          <input type="text" class="search-bar" placeholder="Search by brand, model..." id="stock-search" oninput="applyFilters()">
+        </div>
+        <button class="filter-toggle" onclick="toggleSidebar()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+          Filters
+        </button>
+        <select class="filter-select" style="width:150px" id="sort-select" onchange="applyFilters()">
+          <option value="default">Sort By</option>
+          <option value="price-asc">Price: Low→High</option>
+          <option value="price-desc">Price: High→Low</option>
+          <option value="year-desc">Newest First</option>
+          <option value="year-asc">Oldest First</option>
+        </select>
+      </div>
+      <div class="results-count" id="results-count" style="margin-bottom:1.2rem"><strong>0</strong> cars found</div>
+      <div class="cars-grid" id="stock-grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CAR DETAIL PAGE ══════════ -->
+<div id="detail-page" class="page">
+  <div style="max-width:1300px;margin:0 auto;padding:2rem 1.5rem 0">
+    <div class="breadcrumb">
+      <a href="#" onclick="navigate('home');return false">Home</a>
+      <span>›</span>
+      <a href="#" onclick="navigate('stock');return false">Stock</a>
+      <span>›</span>
+      <span id="detail-breadcrumb">Car Detail</span>
+    </div>
+  </div>
+  <div class="detail-layout" id="detail-layout"></div>
+</div>
+
+<!-- ══════════ ADMIN PAGE ══════════ -->
+<div id="admin-page" class="page">
+  <!-- Login -->
+  <div id="admin-login-section">
+    <div class="admin-login">
+      <div class="login-card">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🔐</div>
+        <h2>Admin Panel</h2>
+        <p>Sign in to manage your dealership</p>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" class="form-input" id="admin-user" placeholder="admin">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-input" id="admin-pass" placeholder="••••••••" onkeypress="if(event.key==='Enter')adminLogin()">
+        </div>
+        <button class="submit-btn" onclick="adminLogin()">Sign In →</button>
+        <p style="color:var(--gray4);font-size:.78rem;margin-top:1rem">Default: admin / admin123</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="admin-dashboard-section" style="display:none">
+    <div class="admin-layout">
+      <!-- Admin Nav -->
+      <nav class="admin-nav">
+        <div style="padding:.5rem 1.5rem 1.5rem;border-bottom:1px solid var(--gray1);margin-bottom:.5rem">
+          <div style="font-size:.8rem;color:var(--gray5);text-transform:uppercase;letter-spacing:.8px">Admin Panel</div>
+          <div style="font-weight:700;margin-top:2px">Best Buy Autos</div>
+        </div>
+        <div class="admin-nav-item active" onclick="adminSection('cars')">🚗 Manage Cars</div>
+        <div class="admin-nav-item" onclick="adminSection('add-car')">➕ Add New Car</div>
+        <div class="admin-nav-item" onclick="adminSection('homepage')">🏠 Homepage Content</div>
+        <div class="admin-nav-item" onclick="adminSection('brands')">🏷️ Brands & Types</div>
+        <div class="admin-nav-item" onclick="adminSection('settings')">⚙️ Settings</div>
+        <div class="admin-nav-item" style="margin-top:auto" onclick="adminLogout()">🚪 Logout</div>
+      </nav>
+
+      <!-- Admin Content -->
+      <main class="admin-content">
+
+        <!-- Cars Section -->
+        <div class="admin-section active" id="admin-cars">
+          <h2>🚗 Manage Cars</h2>
+          <div class="admin-cards" id="admin-stats-cards"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.8rem">
+            <input type="text" class="form-input" style="max-width:280px" placeholder="Search cars..." id="admin-search" oninput="renderAdminTable()">
+            <button class="btn-primary" onclick="adminSection('add-car')">+ Add New Car</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Photo</th><th>Car</th><th>Price</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-cars-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Car Section -->
+        <div class="admin-section" id="admin-add-car">
+          <h2 id="car-form-title">➕ Add New Car</h2>
+          <div style="background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:2rem">
+            <input type="hidden" id="edit-car-id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Brand *</label>
+                <select class="form-input" id="car-brand" required><option value="">Select Brand</option></select>
+              </div>
+              <div class="form-group">
+                <label>Model *</label>
+                <input type="text" class="form-input" id="car-model" placeholder="e.g. Corolla" required>
+              </div>
+              <div class="form-group">
+                <label>Year *</label>
+                <input type="number" class="form-input" id="car-year" min="1990" max="2025" placeholder="2022" required>
+              </div>
+              <div class="form-group">
+                <label>Price (USD) *</label>
+                <input type="number" class="form-input" id="car-price" placeholder="15000" required>
+              </div>
+              <div class="form-group">
+                <label>Body Type</label>
+                <select class="form-input" id="car-body"><option value="">Select Type</option></select>
+              </div>
+              <div class="form-group">
+                <label>Fuel Type</label>
+                <select class="form-input" id="car-fuel">
+                  <option value="Petrol">Petrol</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Electric">Electric</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Mileage (km)</label>
+                <input type="number" class="form-input" id="car-mileage" placeholder="45000">
+              </div>
+              <div class="form-group">
+                <label>Transmission</label>
+                <select class="form-input" id="car-trans">
+                  <option value="Automatic">Automatic</option>
+                  <option value="Manual">Manual</option>
+                  <option value="CVT">CVT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Engine (cc)</label>
+                <input type="number" class="form-input" id="car-engine" placeholder="1800">
+              </div>
+              <div class="form-group">
+                <label>Color</label>
+                <input type="text" class="form-input" id="car-color" placeholder="Pearl White">
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select class="form-input" id="car-status">
+                  <option value="active">Active</option>
+                  <option value="sold">Sold</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Badge</label>
+                <select class="form-input" id="car-badge">
+                  <option value="">None</option>
+                  <option value="Hot Deal">Hot Deal</option>
+                  <option value="New">New</option>
+                  <option value="Featured">Featured</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label>Description</label>
+              <textarea class="form-input form-textarea" id="car-desc" placeholder="Car description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Image URLs (comma-separated)</label>
+              <input type="text" class="form-input" id="car-images" placeholder="https://... , https://...">
+              <small style="color:var(--gray5);font-size:.78rem;margin-top:.3rem;display:block">Enter image URLs separated by commas, or use placeholder images will be used</small>
+            </div>
+            <div class="form-group">
+              <label>Featured on Homepage</label>
+              <select class="form-input" id="car-featured">
+                <option value="0">No</option>
+                <option value="1">Yes - Featured Section</option>
+                <option value="2">Yes - Best Buy Section</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap">
+              <button class="submit-btn" style="flex:2" onclick="saveCar()">💾 Save Car</button>
+              <button class="submit-btn" style="flex:1;background:var(--gray2);color:var(--white)" onclick="adminSection('cars')">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Homepage Content -->
+        <div class="admin-section" id="admin-homepage">
+          <h2>🏠 Homepage Content</h2>
+          <div style="background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:2rem">
+            <h3 style="font-size:1rem;margin-bottom:1.5rem;color:var(--gold)">Hero Section</h3>
+            <div class="form-group">
+              <label>Hero Tag Line</label>
+              <input type="text" class="form-input" id="edit-hero-tag" placeholder="Pakistan's #1 Japanese Import Specialist">
+            </div>
+            <div class="form-group">
+              <label>Hero Title (use [gold] for gold text)</label>
+              <input type="text" class="form-input" id="edit-hero-title" placeholder="Find Your [Perfect] Japanese Car">
+            </div>
+            <div class="form-group">
+              <label>Hero Subtitle</label>
+              <textarea class="form-input form-textarea" id="edit-hero-sub" placeholder="Subtitle text..."></textarea>
+            </div>
+            <hr style="border-color:var(--gray1);margin:2rem 0">
+            <h3 style="font-size:1rem;margin-bottom:1.5rem;color:var(--gold)">Best Buy Banner</h3>
+            <div class="form-group">
+              <label>Banner Badge Text</label>
+              <input type="text" class="form-input" id="edit-bb-badge" placeholder="🔥 Limited Offer">
+            </div>
+            <div class="form-group">
+              <label>Banner Title (use [gold] for gold text)</label>
+              <input type="text" class="form-input" id="edit-bb-title" placeholder="Unbeatable Prices on [Top Models]">
+            </div>
+            <div class="form-group">
+              <label>Banner Subtitle</label>
+              <input type="text" class="form-input" id="edit-bb-text" placeholder="Fresh stock just arrived...">
+            </div>
+            <hr style="border-color:var(--gray1);margin:2rem 0">
+            <h3 style="font-size:1rem;margin-bottom:1.5rem;color:var(--gold)">Contact Info</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>WhatsApp Number</label>
+                <input type="text" class="form-input" id="edit-whatsapp" placeholder="+92300XXXXXXX">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" class="form-input" id="edit-phone">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="text" class="form-input" id="edit-email">
+              </div>
+              <div class="form-group">
+                <label>Address</label>
+                <input type="text" class="form-input" id="edit-address">
+              </div>
+            </div>
+            <button class="submit-btn" onclick="saveHomepageContent()">💾 Save Homepage Content</button>
+          </div>
+        </div>
+
+        <!-- Brands & Types -->
+        <div class="admin-section" id="admin-brands">
+          <h2>🏷️ Brands & Body Types</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem" id="brands-types-editor"></div>
+        </div>
+
+        <!-- Settings -->
+        <div class="admin-section" id="admin-settings">
+          <h2>⚙️ Site Settings</h2>
+          <div style="background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:2rem">
+            <div class="form-group">
+              <label>Site Name</label>
+              <input type="text" class="form-input" id="edit-site-name">
+            </div>
+            <div class="form-group">
+              <label>Site Tagline</label>
+              <input type="text" class="form-input" id="edit-site-tagline">
+            </div>
+            <div class="form-group">
+              <label>Change Admin Password</label>
+              <input type="password" class="form-input" id="edit-new-pass" placeholder="New password">
+            </div>
+            <button class="submit-btn" onclick="saveSettings()">💾 Save Settings</button>
+            <hr style="border-color:var(--gray1);margin:2rem 0">
+            <div>
+              <h3 style="font-size:1rem;color:#F44336;margin-bottom:.8rem">⚠️ Danger Zone</h3>
+              <button class="submit-btn" style="background:rgba(244,67,54,0.15);color:#F44336;border:1px solid rgba(244,67,54,0.3);width:auto;padding:.6rem 1.5rem" onclick="resetData()">Reset to Default Data</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">Best Buy Autos</div>
+      <p>Pakistan's premier Japanese used car importer. Quality vehicles, transparent pricing, and exceptional service since 2008.</p>
+      <div style="margin-top:1.2rem;display:flex;gap:.8rem">
+        <a href="#" style="background:var(--gray1);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem">📘</a>
+        <a href="#" style="background:var(--gray1);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem">📸</a>
+        <a href="#" onclick="openWhatsApp();return false" style="background:var(--gray1);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1rem">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#" onclick="navigate('home');return false">Home</a>
+      <a href="#" onclick="navigate('stock');return false">Car Stock</a>
+      <a href="#" onclick="navigate('home');scrollToSection('brands-section');return false">Brands</a>
+      <a href="#" onclick="navigate('home');scrollToSection('body-types-section');return false">Body Types</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#" id="footer-phone">📞 +92 3369993978</a>
+      <a href="#" id="footer-email">✉️ info@bbajapan.com</a>
+      <a href="#" id="footer-address">📍 Karachi, Pakistan</a>
+      <a href="#" onclick="openWhatsApp();return false">💬 WhatsApp</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Car Import</a>
+      <a href="#">Inspection Report</a>
+      <a href="#">Finance Options</a>
+      <a href="#">After-Sale Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-copyright">© 2026 Best Buy Autos. All rights reserved.</p>
+    <p style="color:var(--gray4);font-size:.8rem">Premium Japanese Cars • Pakistan</p>
+  </div>
+</footer>
+
+<!-- INQUIRY MODAL -->
+<div class="modal-overlay" id="inquiry-modal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <h3>📧 Send Inquiry</h3>
+      <button class="modal-close" onclick="closeModal('inquiry-modal')">✕</button>
+    </div>
+    <div id="inquiry-car-info" style="background:var(--black4);border-radius:var(--radius);padding:1rem;margin-bottom:1.5rem;font-size:.88rem;color:var(--gray5)"></div>
+    <div class="form-group"><label>Your Name</label><input type="text" class="form-input" id="inq-name" placeholder="John Ahmed"></div>
+    <div class="form-group"><label>Phone / WhatsApp</label><input type="text" class="form-input" id="inq-phone" placeholder="+92..."></div>
+    <div class="form-group"><label>Message</label><textarea class="form-input form-textarea" id="inq-msg" placeholder="I'm interested in this car..."></textarea></div>
+    <button class="btn-whatsapp" onclick="sendInquiryWhatsApp()">💬 Send via WhatsApp</button>
+    <button class="submit-btn" style="background:var(--gray2);color:var(--white)" onclick="closeModal('inquiry-modal')">Close</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════
+// DATA STORE
+// ══════════════════════════════
+const DEFAULT_CARS = [
+  {id:1,brand:'Toyota',model:'Aqua GR Sport',year:2022,price:18500,body:'Hatchback',fuel:'Hybrid',mileage:22000,trans:'CVT',engine:1500,color:'Pearl White',status:'active',badge:'New',featured:1,desc:'Excellent hybrid efficiency with sporty GR Sport styling. Full service history.',images:['https://images.unsplash.com/photo-1617469767280-3bfa43b7e8ba?w=600&q=80','https://images.unsplash.com/photo-1623006022195-4dddbd6e0e3a?w=600&q=80']},
+  {id:2,brand:'Honda',model:'Vezel RS',year:2021,price:22000,body:'SUV',fuel:'Hybrid',mileage:35000,trans:'CVT',engine:1500,color:'Sonic Grey',status:'active',badge:'Hot Deal',featured:1,desc:'Sporty compact SUV with hybrid technology. Full Honda Sensing safety suite.',images:['https://images.unsplash.com/photo-1547038577-da80abbc4f19?w=600&q=80','https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=600&q=80']},
+  {id:3,brand:'Toyota',model:'Land Cruiser Prado',year:2020,price:58000,body:'SUV',fuel:'Diesel',mileage:68000,trans:'Automatic',engine:2800,color:'Black Mica',status:'active',badge:'Featured',featured:1,desc:'The legendary Land Cruiser Prado. Full off-road capability with luxury interior.',images:['https://images.unsplash.com/photo-1551830820-330a71b99659?w=600&q=80']},
+  {id:4,brand:'BMW',model:'3 Series 320i',year:2021,price:38000,body:'Sedan',fuel:'Petrol',mileage:42000,trans:'Automatic',engine:2000,color:'Alpine White',status:'active',badge:'',featured:1,desc:'The iconic BMW 3 Series. Excellent driving dynamics with premium features.',images:['https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80']},
+  {id:5,brand:'Nissan',model:'X-Trail 20Xi',year:2022,price:26500,body:'SUV',fuel:'Petrol',mileage:18000,trans:'CVT',engine:2000,color:'Gun Metallic',status:'active',badge:'New',featured:1,desc:'Family SUV with 7-seater option. ProPilot semi-autonomous driving included.',images:['https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80']},
+  {id:6,brand:'Toyota',model:'Alphard Executive',year:2020,price:72000,body:'Van',fuel:'Hybrid',mileage:55000,trans:'CVT',engine:2500,color:'Precious Black',status:'active',badge:'Hot Deal',featured:2,desc:'Ultimate luxury MPV. VIP captain seats, executive lounge. The pinnacle of Japanese luxury.',images:['https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&q=80']},
+  {id:7,brand:'Mazda',model:'CX-5 XD',year:2021,price:28000,body:'SUV',fuel:'Diesel',mileage:29000,trans:'Automatic',engine:2200,color:'Soul Red Crystal',status:'active',badge:'',featured:2,desc:'Premium Mazda SUV with stunning Soul Red Crystal paint. Skyactiv-D diesel engine.',images:['https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&q=80']},
+  {id:8,brand:'Honda',model:'Fit RS',year:2020,price:12500,body:'Hatchback',fuel:'Petrol',mileage:41000,trans:'CVT',engine:1300,color:'Premium Sunlight White',status:'active',badge:'',featured:2,desc:'Iconic Honda Fit with RS sporty package. Magic seat system, excellent fuel economy.',images:['https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80']},
+  {id:9,brand:'Lexus',model:'RX450h',year:2020,price:65000,body:'SUV',fuel:'Hybrid',mileage:52000,trans:'CVT',engine:3500,color:'Sonic Titanium',status:'active',badge:'Featured',featured:0,desc:'Luxury hybrid SUV from Lexus. Mark Levinson audio, panoramic roof, radar cruise.',images:['https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=80']},
+  {id:10,brand:'Suzuki',model:'Hustler G Turbo',year:2023,price:14000,body:'Kei',fuel:'Petrol',mileage:8000,trans:'CVT',engine:660,color:'Two-Tone White/Orange',status:'active',badge:'New',featured:0,desc:'Trendy Kei SUV with turbo engine. Allgrip 4WD optional. Perfect city car.',images:['https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&q=80']},
+  {id:11,brand:'Toyota',model:'Crown RS Advance',year:2019,price:32000,body:'Sedan',fuel:'Hybrid',mileage:71000,trans:'CVT',engine:2500,color:'Emotional Red II',status:'active',badge:'',featured:0,desc:'Iconic Toyota Crown in sporty RS Advance trim. Adaptive Variable Suspension.',images:['https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=600&q=80']},
+  {id:12,brand:'Nissan',model:'Leaf ZE1',year:2021,price:19000,body:'Hatchback',fuel:'Electric',mileage:31000,trans:'Automatic',engine:0,color:'Gun Metallic',status:'active',badge:'',featured:0,desc:'Fully electric Nissan Leaf. 40kWh battery, ProPilot, e-Pedal one-pedal driving.',images:['https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80']},
+];
+
+const DEFAULT_BRANDS = ['Toyota','Honda','Nissan','BMW','Mazda','Lexus','Suzuki','Subaru','Mitsubishi','Daihatsu','Mercedes','Audi'];
+const DEFAULT_BODY_TYPES = [
+  {name:'Sedan',icon:'🚗'},{name:'SUV',icon:'🚙'},{name:'Hatchback',icon:'🚘'},
+  {name:'Van',icon:'🚐'},{name:'Kei',icon:'🚙'},{name:'Coupe',icon:'🏎️'},
+  {name:'Wagon',icon:'🚕'},{name:'Truck',icon:'🚚'}
+];
+const DEFAULT_SETTINGS = {
+  siteName:'Best Buy Autos',
+  siteTagline:"#1 Japanese Import Specialist",
+  whatsapp:'+923369993978',
+  phone:'+923369993978',
+  email:'info@bbajapan.com',
+  address:'Karachi, Pakistan',
+  adminPass:'bestbuyjapan',
+  hero:{tag:"🏆 Pakistan's #1 Japanese Import Specialist",title:"Find Your [Perfect] Japanese Car",sub:"Premium quality used cars imported directly from Japan. Fully inspected, best prices, and shipped to your door."},
+  banner:{badge:"🔥 Limited Offer",title:"Unbeatable Prices on [Top Models]",text:"Fresh stock just arrived. Don't miss out on these incredible deals!"}
+};
+
+function getDB(){return JSON.parse(localStorage.getItem('ae_db')||'null')}
+function saveDB(db){localStorage.setItem('ae_db',JSON.stringify(db))}
+function initDB(){
+  if(!getDB()){
+    saveDB({cars:[...DEFAULT_CARS],brands:[...DEFAULT_BRANDS],bodyTypes:[...DEFAULT_BODY_TYPES],settings:{...DEFAULT_SETTINGS},nextId:20});
+  }
+}
+initDB();
+function db(){return getDB()}
+
+// ══════════════════════════════
+// NAVIGATION
+// ══════════════════════════════
+let currentPage='home';
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(page+'-page').classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const navEl=document.getElementById('nav-'+page);
+  if(navEl)navEl.classList.add('active');
+  currentPage=page;
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+  if(page==='stock')renderStockPage();
+  if(page==='home')renderHomePage();
+  if(page==='admin')renderAdminPage();
+  const footer=document.getElementById('main-footer');
+  footer.style.display=page==='admin'?'none':'block';
+}
+function scrollToSection(id){
+  setTimeout(()=>{
+    const el=document.getElementById(id);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },100);
+}
+function toggleMobileMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ══════════════════════════════
+// HOME PAGE
+// ══════════════════════════════
+function renderHomePage(){
+  const d=db();
+  // Hero content
+  const h=d.settings.hero||{};
+  const el=document.getElementById('hero-tag');
+  if(el)el.textContent=h.tag||DEFAULT_SETTINGS.hero.tag;
+  const t=document.getElementById('hero-title');
+  if(t)t.innerHTML=parseGoldText(h.title||DEFAULT_SETTINGS.hero.title);
+  const s=document.getElementById('hero-sub');
+  if(s)s.textContent=h.sub||DEFAULT_SETTINGS.hero.sub;
+  // Banner
+  const b=d.settings.banner||{};
+  const bbBadge=document.getElementById('bb-badge');
+  if(bbBadge)bbBadge.textContent=b.badge||DEFAULT_SETTINGS.banner.badge;
+  const bbTitle=document.getElementById('bb-title');
+  if(bbTitle)bbTitle.innerHTML=parseGoldText(b.title||DEFAULT_SETTINGS.banner.title);
+  const bbText=document.getElementById('bb-text');
+  if(bbText)bbText.textContent=b.text||DEFAULT_SETTINGS.banner.text;
+  // Stats
+  const activeCars=d.cars.filter(c=>c.status==='active');
+  const statEl=document.getElementById('stat-cars');
+  if(statEl)statEl.textContent=activeCars.length+'+'
+  // Featured cars
+  const featured=activeCars.filter(c=>c.featured==1).slice(0,6);
+  renderCarGrid('featured-cars',featured.length?featured:activeCars.slice(0,6));
+  // Best buy
+  const bestBuy=activeCars.filter(c=>c.featured==2).slice(0,3);
+  renderCarGrid('best-buy-cars',bestBuy.length?bestBuy:activeCars.slice(6,9));
+  // Body types
+  renderBodyTypes();
+  // Brands
+  renderBrands();
+}
+function parseGoldText(str){
+  return (str||'').replace(/\[([^\]]+)\]/g,'<span>$1</span>');
+}
+function renderBodyTypes(){
+  const d=db();
+  const container=document.getElementById('body-types-grid');
+  if(!container)return;
+  container.innerHTML=d.bodyTypes.map(bt=>{
+    const count=d.cars.filter(c=>c.body===bt.name&&c.status==='active').length;
+    return `<div class="body-type-card" onclick="filterByBodyType('${bt.name}')">
+      <div class="body-type-icon">${bt.icon}</div>
+      <div class="body-type-name">${bt.name}</div>
+      <div class="body-type-count">${count} cars</div>
+    </div>`;
+  }).join('');
+}
+function renderBrands(){
+  const d=db();
+  const container=document.getElementById('brands-grid');
+  if(!container)return;
+  const brandCounts={};
+  d.cars.filter(c=>c.status==='active').forEach(c=>{brandCounts[c.brand]=(brandCounts[c.brand]||0)+1});
+  container.innerHTML=d.brands.map(br=>{
+    const count=brandCounts[br]||0;
+    const initials=br.substring(0,2).toUpperCase();
+    return `<div class="brand-card" onclick="filterByBrand('${br}')">
+      <div class="brand-logo">${initials}</div>
+      <div class="brand-name">${br}</div>
+      <div class="brand-count">${count} cars</div>
+    </div>`;
+  }).join('');
+}
+function filterByBodyType(type){
+  navigate('stock');
+  setTimeout(()=>{
+    document.getElementById('filter-body').value=type;
+    applyFilters();
+  },100);
+}
+function filterByBrand(brand){
+  navigate('stock');
+  setTimeout(()=>{
+    document.getElementById('filter-brand').value=brand;
+    applyFilters();
+  },100);
+}
+
+// ══════════════════════════════
+// CAR CARD RENDERER
+// ══════════════════════════════
+let favorites=JSON.parse(localStorage.getItem('ae_favs')||'[]');
+function saveFavs(){localStorage.setItem('ae_favs',JSON.stringify(favorites))}
+function toggleFav(id,btn){
+  event.stopPropagation();
+  const idx=favorites.indexOf(id);
+  if(idx>-1){favorites.splice(idx,1);btn.classList.remove('active');btn.textContent='🤍'}
+  else{favorites.push(id);btn.classList.add('active');btn.textContent='❤️';showToast('Added to favorites!','success')}
+  saveFavs();
+}
+function renderCarGrid(containerId,cars){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  if(!cars.length){container.innerHTML=`<div class="no-results" style="grid-column:1/-1">No cars found.</div>`;return}
+  container.innerHTML=cars.map(car=>carCardHTML(car)).join('');
+}
+function carCardHTML(car){
+  const img=car.images&&car.images[0]?car.images[0]:`https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80`;
+  const isFav=favorites.includes(car.id);
+  const badgeMap={'Hot Deal':'hot','New':'new','Featured':''};
+  const badgeClass=badgeMap[car.badge]||'';
+  return `<div class="car-card" onclick="openCarDetail(${car.id})">
+    <div class="car-card-img">
+      <img src="${img}" alt="${car.brand} ${car.model}" loading="lazy">
+      ${car.badge?`<span class="car-badge ${badgeClass}">${car.badge}</span>`:''}
+      <button class="car-fav ${isFav?'active':''}" onclick="toggleFav(${car.id},this)">${isFav?'❤️':'🤍'}</button>
+    </div>
+    <div class="car-card-body">
+      <div class="car-brand">${car.brand}</div>
+      <div class="car-name">${car.model} ${car.year}</div>
+      <div class="car-price">$${Number(car.price).toLocaleString()}<small>CIF Karachi (negotiable)</small></div>
+      <div class="car-specs">
+        <span class="spec-pill">📅 ${car.year}</span>
+        <span class="spec-pill">⛽ ${car.fuel}</span>
+        <span class="spec-pill">🔄 ${car.trans}</span>
+        ${car.mileage?`<span class="spec-pill">🛣️ ${Number(car.mileage).toLocaleString()}km</span>`:''}
+      </div>
+    </div>
+    <div class="car-card-footer">
+      <button class="btn-card-primary" onclick="openCarDetail(${car.id});event.stopPropagation()">View Details</button>
+      <button class="btn-card-outline" onclick="openInquiry(${car.id});event.stopPropagation()">Inquire</button>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════
+// STOCK PAGE
+// ══════════════════════════════
+let stockFilters={brand:'',body:'',year:'',price:100000,fuel:'',search:'',sort:'default'};
+let stockPage=1;const STOCK_PER_PAGE=12;
+function renderStockPage(){
+  const d=db();
+  populateFilterDropdowns(d);
+  applyFilters();
+}
+function populateFilterDropdowns(d){
+  const brandSel=document.getElementById('filter-brand');
+  const bodySel=document.getElementById('filter-body');
+  const yearSel=document.getElementById('filter-year');
+  const adminBrand=document.getElementById('car-brand');
+  const adminBody=document.getElementById('car-body');
+  if(brandSel){
+    const cur=brandSel.value;
+    brandSel.innerHTML='<option value="">All Brands</option>'+d.brands.map(b=>`<option value="${b}" ${cur===b?'selected':''}>${b}</option>`).join('');
+  }
+  if(bodySel){
+    const cur=bodySel.value;
+    bodySel.innerHTML='<option value="">All Types</option>'+d.bodyTypes.map(bt=>`<option value="${bt.name}" ${cur===bt.name?'selected':''}>${bt.icon} ${bt.name}</option>`).join('');
+  }
+  if(yearSel){
+    const cur=yearSel.value;
+    const years=[...new Set(d.cars.map(c=>c.year))].sort((a,b)=>b-a);
+    yearSel.innerHTML='<option value="">All Years</option>'+years.map(y=>`<option value="${y}" ${cur==y?'selected':''}>${y}</option>`).join('');
+  }
+  if(adminBrand)adminBrand.innerHTML='<option value="">Select Brand</option>'+d.brands.map(b=>`<option value="${b}">${b}</option>`).join('');
+  if(adminBody)adminBody.innerHTML='<option value="">Select Type</option>'+d.bodyTypes.map(bt=>`<option value="${bt.name}">${bt.name}</option>`).join('');
+}
+function applyFilters(){
+  const d=db();
+  stockFilters.brand=document.getElementById('filter-brand')?.value||'';
+  stockFilters.body=document.getElementById('filter-body')?.value||'';
+  stockFilters.year=document.getElementById('filter-year')?.value||'';
+  stockFilters.price=parseInt(document.getElementById('filter-price')?.value||100000);
+  stockFilters.search=(document.getElementById('stock-search')?.value||'').toLowerCase();
+  stockFilters.sort=document.getElementById('sort-select')?.value||'default';
+  let cars=d.cars.filter(c=>c.status==='active');
+  if(stockFilters.brand)cars=cars.filter(c=>c.brand===stockFilters.brand);
+  if(stockFilters.body)cars=cars.filter(c=>c.body===stockFilters.body);
+  if(stockFilters.year)cars=cars.filter(c=>c.year==stockFilters.year);
+  if(stockFilters.price<100000)cars=cars.filter(c=>c.price<=stockFilters.price);
+  if(stockFilters.fuel)cars=cars.filter(c=>c.fuel===stockFilters.fuel);
+  if(stockFilters.search)cars=cars.filter(c=>(c.brand+' '+c.model+' '+c.year).toLowerCase().includes(stockFilters.search));
+  if(stockFilters.sort==='price-asc')cars.sort((a,b)=>a.price-b.price);
+  else if(stockFilters.sort==='price-desc')cars.sort((a,b)=>b.price-a.price);
+  else if(stockFilters.sort==='year-desc')cars.sort((a,b)=>b.year-a.year);
+  else if(stockFilters.sort==='year-asc')cars.sort((a,b)=>a.year-b.year);
+  const total=cars.length;
+  stockPage=1;
+  const countEl=document.getElementById('results-count');
+  if(countEl)countEl.innerHTML=`<strong>${total}</strong> car${total!==1?'s':''} found`;
+  renderPagination(total,cars);
+  renderStockGrid(cars.slice(0,STOCK_PER_PAGE));
+}
+function renderStockGrid(cars){
+  renderCarGrid('stock-grid',cars);
+}
+function renderPagination(total,allCars){
+  const pages=Math.ceil(total/STOCK_PER_PAGE);
+  const container=document.getElementById('pagination');
+  if(!container)return;
+  if(pages<=1){container.innerHTML='';return}
+  let html='';
+  for(let i=1;i<=Math.min(pages,8);i++){
+    html+=`<button class="page-btn ${i===stockPage?'active':''}" onclick="goToPage(${i},${JSON.stringify(allCars).replace(/"/g,'&quot;')})">${i}</button>`;
+  }
+  container.innerHTML=html;
+}
+function goToPage(p,cars){
+  stockPage=p;
+  const start=(p-1)*STOCK_PER_PAGE;
+  renderStockGrid(cars.slice(start,start+STOCK_PER_PAGE));
+  document.getElementById('stock-grid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function updatePriceDisplay(val){
+  const el=document.getElementById('price-display');
+  if(el)el.textContent=val>=100000?'$100k+':'$'+Number(val).toLocaleString();
+}
+let activeFuelFilters=[];
+function toggleFuelFilter(fuel,el){
+  el.classList.toggle('active');
+  const idx=activeFuelFilters.indexOf(fuel);
+  if(idx>-1)activeFuelFilters.splice(idx,1);
+  else activeFuelFilters.push(fuel);
+  stockFilters.fuel=activeFuelFilters.join(',');
+  applyFilters();
+}
+function clearFilters(){
+  document.getElementById('filter-brand').value='';
+  document.getElementById('filter-body').value='';
+  document.getElementById('filter-year').value='';
+  document.getElementById('filter-price').value=100000;
+  document.getElementById('stock-search').value='';
+  document.getElementById('sort-select').value='default';
+  document.querySelectorAll('.filter-tag').forEach(t=>t.classList.remove('active'));
+  activeFuelFilters=[];
+  updatePriceDisplay(100000);
+  applyFilters();
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ══════════════════════════════
+// CAR DETAIL PAGE
+// ══════════════════════════════
+let currentDetailCar=null;
+let currentGalleryIdx=0;
+function openCarDetail(id){
+  const d=db();
+  const car=d.cars.find(c=>c.id===id);
+  if(!car)return;
+  currentDetailCar=car;
+  currentGalleryIdx=0;
+  const bc=document.getElementById('detail-breadcrumb');
+  if(bc)bc.textContent=`${car.brand} ${car.model}`;
+  renderDetailPage(car);
+  navigate('detail');
+}
+function renderDetailPage(car){
+  const imgs=car.images&&car.images.length?car.images:['https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80'];
+  const container=document.getElementById('detail-layout');
+  if(!container)return;
+  container.innerHTML=`
+  <div>
+    <div class="gallery-main">
+      <img id="gallery-main-img" src="${imgs[0]}" alt="${car.brand} ${car.model}">
+    </div>
+    <div class="gallery-thumbs">
+      ${imgs.map((img,i)=>`<div class="gallery-thumb ${i===0?'active':''}" onclick="setGalleryImg(${i})">
+        <img src="${img}" alt="Photo ${i+1}" loading="lazy">
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:2rem">
+      <div class="section-label">Full Specifications</div>
+      <div class="gold-divider"></div>
+      <table class="specs-table">
+        <tr><td>Brand</td><td>${car.brand}</td></tr>
+        <tr><td>Model</td><td>${car.model}</td></tr>
+        <tr><td>Year</td><td>${car.year}</td></tr>
+        <tr><td>Body Type</td><td>${car.body||'—'}</td></tr>
+        <tr><td>Fuel Type</td><td>${car.fuel||'—'}</td></tr>
+        <tr><td>Engine</td><td>${car.engine?car.engine+'cc':'—'}</td></tr>
+        <tr><td>Transmission</td><td>${car.trans||'—'}</td></tr>
+        <tr><td>Mileage</td><td>${car.mileage?Number(car.mileage).toLocaleString()+' km':'—'}</td></tr>
+        <tr><td>Color</td><td>${car.color||'—'}</td></tr>
+        <tr><td>Status</td><td>${car.status==='active'?'✅ Available':'❌ Sold'}</td></tr>
+      </table>
+      ${car.desc?`<div style="margin-top:1.5rem"><div class="section-label">Description</div><div class="gold-divider"></div><p style="color:var(--gray5);line-height:1.8;font-size:.92rem">${car.desc}</p></div>`:''}
+    </div>
+  </div>
+  <div>
+    <div class="detail-card">
+      <div class="detail-brand">${car.brand}</div>
+      <div class="detail-name">${car.model}</div>
+      <div class="detail-price">$${Number(car.price).toLocaleString()}<small>CIF Karachi · Negotiable</small></div>
+      <div class="detail-specs-grid">
+        <div class="detail-spec"><div class="detail-spec-val">${car.year}</div><div class="detail-spec-key">Year</div></div>
+        <div class="detail-spec"><div class="detail-spec-val">${car.mileage?Math.round(car.mileage/1000)+'k km':'N/A'}</div><div class="detail-spec-key">Mileage</div></div>
+        <div class="detail-spec"><div class="detail-spec-val">${car.fuel||'—'}</div><div class="detail-spec-key">Fuel</div></div>
+        <div class="detail-spec"><div class="detail-spec-val">${car.trans||'—'}</div><div class="detail-spec-key">Gear</div></div>
+      </div>
+      <button class="btn-whatsapp" onclick="openWhatsAppCar(${car.id})">
+        💬 WhatsApp Inquiry
+      </button>
+      <button class="btn-inquiry" onclick="openInquiry(${car.id})">
+        📧 Send Inquiry
+      </button>
+      <div class="inquiry-banner">
+        <h4>📞 Call Us Directly</h4>
+        <p>Speak to our sales team for the best deal</p>
+        <a class="phone-number" href="tel:+923000000000" id="detail-phone">+92 300 000 0000</a>
+        <button class="btn-card-outline" style="width:100%;margin-top:.5rem" onclick="navigate('stock')">← Back to Stock</button>
+      </div>
+    </div>
+  </div>`;
+  // Update phone
+  const ph=document.getElementById('detail-phone');
+  if(ph)ph.textContent=db().settings.phone||'+92 300 000 0000';
+}
+function setGalleryImg(idx){
+  currentGalleryIdx=idx;
+  const imgs=currentDetailCar.images||[];
+  const mainImg=document.getElementById('gallery-main-img');
+  if(mainImg&&imgs[idx])mainImg.src=imgs[idx];
+  document.querySelectorAll('.gallery-thumb').forEach((t,i)=>{
+    t.classList.toggle('active',i===idx);
+  });
+}
+
+// ══════════════════════════════
+// WHATSAPP & INQUIRY
+// ══════════════════════════════
+function openWhatsApp(){
+  const num=(db().settings.whatsapp||'+923000000000').replace(/\D/g,'');
+  window.open(`https://wa.me/${num}?text=Hello! I'm interested in your cars.`,'_blank');
+}
+function openWhatsAppCar(id){
+  const car=db().cars.find(c=>c.id===id);
+  if(!car)return;
+  const num=(db().settings.whatsapp||'+923000000000').replace(/\D/g,'');
+  const msg=`Hello! I'm interested in the ${car.year} ${car.brand} ${car.model} listed at $${Number(car.price).toLocaleString()}. Can you share more details?`;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+let inquiryCarId=null;
+function openInquiry(id){
+  inquiryCarId=id;
+  const car=db().cars.find(c=>c.id===id);
+  if(!car)return;
+  const infoEl=document.getElementById('inquiry-car-info');
+  if(infoEl)infoEl.innerHTML=`Inquiring about: <strong style="color:var(--white)">${car.year} ${car.brand} ${car.model}</strong> — $${Number(car.price).toLocaleString()}`;
+  document.getElementById('inquiry-modal').classList.add('open');
+}
+function sendInquiryWhatsApp(){
+  const name=document.getElementById('inq-name').value||'Customer';
+  const phone=document.getElementById('inq-phone').value||'';
+  const msg=document.getElementById('inq-msg').value||'I am interested in this car.';
+  const car=inquiryCarId?db().cars.find(c=>c.id===inquiryCarId):null;
+  const carInfo=car?`${car.year} ${car.brand} ${car.model} ($${Number(car.price).toLocaleString()})`:'your stock';
+  const num=(db().settings.whatsapp||'+923000000000').replace(/\D/g,'');
+  const full=`Inquiry from ${name} (${phone})\nCar: ${carInfo}\nMessage: ${msg}`;
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(full)}`,'_blank');
+  closeModal('inquiry-modal');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+
+// ══════════════════════════════
+// ADMIN PANEL
+// ══════════════════════════════
+let adminLoggedIn=false;
+function adminLogin(){
+  const user=document.getElementById('admin-user').value;
+  const pass=document.getElementById('admin-pass').value;
+  const d=db();
+  if(user==='admin'&&pass===(d.settings.adminPass||'bestbuyjapan')){
+    adminLoggedIn=true;
+    document.getElementById('admin-login-section').style.display='none';
+    document.getElementById('admin-dashboard-section').style.display='block';
+    renderAdminPage();
+    showToast('Welcome back, Admin!','success');
+  }else{
+    showToast('Invalid credentials!','error');
+  }
+}
+function adminLogout(){
+  adminLoggedIn=false;
+  document.getElementById('admin-login-section').style.display='block';
+  document.getElementById('admin-dashboard-section').style.display='none';
+  navigate('home');
+}
+function renderAdminPage(){
+  if(!adminLoggedIn){
+    document.getElementById('admin-login-section').style.display='block';
+    document.getElementById('admin-dashboard-section').style.display='none';
+    return;
+  }
+  renderAdminStats();
+  renderAdminTable();
+  loadHomepageEditor();
+  loadSettingsEditor();
+  renderBrandsTypesEditor();
+  populateFilterDropdowns(db());
+}
+function renderAdminStats(){
+  const d=db();
+  const active=d.cars.filter(c=>c.status==='active').length;
+  const sold=d.cars.filter(c=>c.status==='sold').length;
+  const container=document.getElementById('admin-stats-cards');
+  if(!container)return;
+  container.innerHTML=`
+    <div class="admin-stat"><h3>${d.cars.length}</h3><p>Total Cars</p></div>
+    <div class="admin-stat"><h3>${active}</h3><p>Active Listings</p></div>
+    <div class="admin-stat"><h3>${sold}</h3><p>Sold</p></div>
+    <div class="admin-stat"><h3>${d.brands.length}</h3><p>Brands</p></div>`;
+}
+function renderAdminTable(){
+  const d=db();
+  const search=(document.getElementById('admin-search')?.value||'').toLowerCase();
+  let cars=d.cars;
+  if(search)cars=cars.filter(c=>(c.brand+' '+c.model+' '+c.year).toLowerCase().includes(search));
+  const tbody=document.getElementById('admin-cars-tbody');
+  if(!tbody)return;
+  tbody.innerHTML=cars.map(car=>`
+    <tr>
+      <td><img src="${car.images&&car.images[0]?car.images[0]:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=120&q=60'}" alt="${car.model}"></td>
+      <td><strong>${car.brand} ${car.model}</strong><br><small style="color:var(--gray5)">${car.year} · ${car.body||'—'}</small></td>
+      <td>$${Number(car.price).toLocaleString()}</td>
+      <td>${car.year}</td>
+      <td><span class="badge badge-${car.status}">${car.status}</span></td>
+      <td style="white-space:nowrap">
+        <button class="admin-btn admin-btn-edit" onclick="editCar(${car.id})">✏️ Edit</button>
+        <button class="admin-btn admin-btn-del" onclick="deleteCar(${car.id})" style="margin-left:4px">🗑️</button>
+      </td>
+    </tr>`).join('');
+}
+function adminSection(sec){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  const sectionMap={'cars':'admin-cars','add-car':'admin-add-car','homepage':'admin-homepage','brands':'admin-brands','settings':'admin-settings'};
+  const el=document.getElementById(sectionMap[sec]);
+  if(el)el.classList.add('active');
+  const navItems=document.querySelectorAll('.admin-nav-item');
+  const navMap={'cars':0,'add-car':1,'homepage':2,'brands':3,'settings':4};
+  if(navItems[navMap[sec]])navItems[navMap[sec]].classList.add('active');
+  if(sec==='add-car'){
+    document.getElementById('car-form-title').textContent='➕ Add New Car';
+    document.getElementById('edit-car-id').value='';
+    clearCarForm();
+  }
+}
+function clearCarForm(){
+  ['car-model','car-year','car-price','car-mileage','car-engine','car-color','car-images','car-desc'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+  ['car-brand','car-body','car-fuel','car-trans','car-status','car-badge','car-featured'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.selectedIndex=0;
+  });
+}
+function editCar(id){
+  const d=db();
+  const car=d.cars.find(c=>c.id===id);
+  if(!car)return;
+  adminSection('add-car');
+  document.getElementById('car-form-title').textContent='✏️ Edit Car';
+  document.getElementById('edit-car-id').value=id;
+  populateFilterDropdowns(d);
+  setTimeout(()=>{
+    setValue('car-brand',car.brand);
+    setValue('car-model',car.model);
+    setValue('car-year',car.year);
+    setValue('car-price',car.price);
+    setValue('car-body',car.body);
+    setValue('car-fuel',car.fuel);
+    setValue('car-mileage',car.mileage);
+    setValue('car-trans',car.trans);
+    setValue('car-engine',car.engine);
+    setValue('car-color',car.color);
+    setValue('car-status',car.status);
+    setValue('car-badge',car.badge||'');
+    setValue('car-featured',car.featured||0);
+    setValue('car-desc',car.desc||'');
+    setValue('car-images',(car.images||[]).join(', '));
+  },50);
+}
+function setValue(id,val){const el=document.getElementById(id);if(el)el.value=val}
+function saveCar(){
+  const editId=document.getElementById('edit-car-id').value;
+  const brand=document.getElementById('car-brand').value;
+  const model=document.getElementById('car-model').value;
+  const year=parseInt(document.getElementById('car-year').value);
+  const price=parseInt(document.getElementById('car-price').value);
+  if(!brand||!model||!year||!price){showToast('Fill required fields!','error');return}
+  const d=db();
+  const imgsRaw=document.getElementById('car-images').value;
+  const images=imgsRaw?imgsRaw.split(',').map(s=>s.trim()).filter(Boolean):[];
+  const carData={
+    brand,model,year,price,
+    body:document.getElementById('car-body').value,
+    fuel:document.getElementById('car-fuel').value,
+    mileage:parseInt(document.getElementById('car-mileage').value)||0,
+    trans:document.getElementById('car-trans').value,
+    engine:parseInt(document.getElementById('car-engine').value)||0,
+    color:document.getElementById('car-color').value,
+    status:document.getElementById('car-status').value,
+    badge:document.getElementById('car-badge').value,
+    featured:parseInt(document.getElementById('car-featured').value)||0,
+    desc:document.getElementById('car-desc').value,
+    images,
+  };
+  if(editId){
+    const idx=d.cars.findIndex(c=>c.id===parseInt(editId));
+    if(idx>-1)d.cars[idx]={...d.cars[idx],...carData};
+    showToast('Car updated!','success');
+  }else{
+    carData.id=d.nextId++;
+    d.cars.push(carData);
+    showToast('Car added!','success');
+  }
+  saveDB(d);
+  adminSection('cars');
+  renderAdminTable();
+  renderAdminStats();
+}
+function deleteCar(id){
+  if(!confirm('Delete this car permanently?'))return;
+  const d=db();
+  d.cars=d.cars.filter(c=>c.id!==id);
+  saveDB(d);
+  renderAdminTable();
+  renderAdminStats();
+  showToast('Car deleted.','error');
+}
+function loadHomepageEditor(){
+  const d=db();
+  const h=d.settings.hero||DEFAULT_SETTINGS.hero;
+  const b=d.settings.banner||DEFAULT_SETTINGS.banner;
+  setValue('edit-hero-tag',h.tag||'');
+  setValue('edit-hero-title',h.title||'');
+  setValue('edit-hero-sub',h.sub||'');
+  setValue('edit-bb-badge',b.badge||'');
+  setValue('edit-bb-title',b.title||'');
+  setValue('edit-bb-text',b.text||'');
+  setValue('edit-whatsapp',d.settings.whatsapp||'');
+  setValue('edit-phone',d.settings.phone||'');
+  setValue('edit-email',d.settings.email||'');
+  setValue('edit-address',d.settings.address||'');
+}
+function saveHomepageContent(){
+  const d=db();
+  d.settings.hero={
+    tag:document.getElementById('edit-hero-tag').value,
+    title:document.getElementById('edit-hero-title').value,
+    sub:document.getElementById('edit-hero-sub').value,
+  };
+  d.settings.banner={
+    badge:document.getElementById('edit-bb-badge').value,
+    title:document.getElementById('edit-bb-title').value,
+    text:document.getElementById('edit-bb-text').value,
+  };
+  d.settings.whatsapp=document.getElementById('edit-whatsapp').value;
+  d.settings.phone=document.getElementById('edit-phone').value;
+  d.settings.email=document.getElementById('edit-email').value;
+  d.settings.address=document.getElementById('edit-address').value;
+  saveDB(d);
+  updateFooter(d);
+  showToast('Homepage content saved!','success');
+}
+function updateFooter(d){
+  const ph=document.getElementById('footer-phone');
+  const em=document.getElementById('footer-email');
+  const ad=document.getElementById('footer-address');
+  if(ph)ph.textContent='📞 '+(d.settings.phone||'');
+  if(em)em.textContent='✉️ '+(d.settings.email||'');
+  if(ad)ad.textContent='📍 '+(d.settings.address||'');
+}
+function loadSettingsEditor(){
+  const d=db();
+  setValue('edit-site-name',d.settings.siteName||'BestBuyAutos');
+  setValue('edit-site-tagline',d.settings.siteTagline||'');
+}
+function saveSettings(){
+  const d=db();
+  d.settings.siteName=document.getElementById('edit-site-name').value;
+  d.settings.siteTagline=document.getElementById('edit-site-tagline').value;
+  const newPass=document.getElementById('edit-new-pass').value;
+  if(newPass)d.settings.adminPass=newPass;
+  saveDB(d);
+  showToast('Settings saved!','success');
+}
+function resetData(){
+  if(!confirm('This will reset ALL data to defaults. Are you sure?'))return;
+  localStorage.removeItem('ae_db');
+  initDB();
+  renderAdminPage();
+  showToast('Data reset to defaults.','success');
+}
+function renderBrandsTypesEditor(){
+  const d=db();
+  const container=document.getElementById('brands-types-editor');
+  if(!container)return;
+  container.innerHTML=`
+  <div style="background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:1.5rem">
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--gold)">Brands</h3>
+    <div id="brands-list" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
+      ${d.brands.map(b=>`<span style="background:var(--gray1);border:1px solid var(--gray2);color:var(--gray5);padding:5px 12px;border-radius:50px;font-size:.82rem;display:flex;align-items:center;gap:6px">${b}<button onclick="removeBrand('${b}')" style="background:none;border:none;color:var(--gray4);cursor:pointer;font-size:14px;line-height:1">×</button></span>`).join('')}
+    </div>
+    <div style="display:flex;gap:.5rem">
+      <input type="text" class="form-input" id="new-brand" placeholder="Add brand..." style="flex:1">
+      <button class="btn-primary" onclick="addBrand()" style="padding:.55rem 1rem">Add</button>
+    </div>
+  </div>
+  <div style="background:var(--black3);border:1px solid var(--gray1);border-radius:var(--radius-lg);padding:1.5rem">
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--gold)">Body Types</h3>
+    <div id="body-types-list" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
+      ${d.bodyTypes.map(bt=>`<span style="background:var(--gray1);border:1px solid var(--gray2);color:var(--gray5);padding:5px 12px;border-radius:50px;font-size:.82rem;display:flex;align-items:center;gap:6px">${bt.icon} ${bt.name}<button onclick="removeBodyType('${bt.name}')" style="background:none;border:none;color:var(--gray4);cursor:pointer;font-size:14px;line-height:1">×</button></span>`).join('')}
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <input type="text" class="form-input" id="new-body-icon" placeholder="Icon" style="width:70px">
+      <input type="text" class="form-input" id="new-body-name" placeholder="Type name" style="flex:1">
+      <button class="btn-primary" onclick="addBodyType()" style="padding:.55rem 1rem">Add</button>
+    </div>
+  </div>`;
+}
+function addBrand(){
+  const val=document.getElementById('new-brand')?.value?.trim();
+  if(!val)return;
+  const d=db();
+  if(!d.brands.includes(val))d.brands.push(val);
+  saveDB(d);
+  renderBrandsTypesEditor();
+  populateFilterDropdowns(d);
+  showToast('Brand added!','success');
+}
+function removeBrand(name){
+  const d=db();
+  d.brands=d.brands.filter(b=>b!==name);
+  saveDB(d);
+  renderBrandsTypesEditor();
+  populateFilterDropdowns(d);
+}
+function addBodyType(){
+  const icon=document.getElementById('new-body-icon')?.value||'🚗';
+  const name=document.getElementById('new-body-name')?.value?.trim();
+  if(!name)return;
+  const d=db();
+  if(!d.bodyTypes.find(bt=>bt.name===name))d.bodyTypes.push({name,icon});
+  saveDB(d);
+  renderBrandsTypesEditor();
+  populateFilterDropdowns(d);
+  showToast('Body type added!','success');
+}
+function removeBodyType(name){
+  const d=db();
+  d.bodyTypes=d.bodyTypes.filter(bt=>bt.name!==name);
+  saveDB(d);
+  renderBrandsTypesEditor();
+  populateFilterDropdowns(d);
+}
+
+// ══════════════════════════════
+// TOAST
+// ══════════════════════════════
+let toastTimer;
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=(type==='success'?'✅ ':'❌ ')+msg;
+  t.className='show '+type;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.className=''},3000);
+}
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHomePage();
+  populateFilterDropdowns(db());
+  updateFooter(db());
+  // close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(o=>{
+    o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')});
+  });
+});
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(nav)nav.style.boxShadow=window.scrollY>20?'0 4px 20px rgba(0,0,0,0.5)':'none';
+});
+</script>
+</body>
+</html>
